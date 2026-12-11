@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OPEN Computers на любом устройстве: компьютер, телефон и планшет</title>
+<meta name="description" content="Веб-приложение для Windows, Mac, Android, iPhone и iPad. Ставится из браузера, без App Store и Google Play. Приложение сотрудника для планшета без доступа к закупочным ценам и деньгам.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OPEN Computers на любом устройстве: компьютер, телефон и планшет">
+<meta property="og:description" content="Веб-приложение для Windows, Mac, Android, iPhone и iPad. Ставится из браузера, без App Store и Google Play. Приложение сотрудника для планшета без доступа к закупочным ценам и деньгам.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+<!-- <link rel="canonical" href="https://[адрес сайта]/"> — вписать, когда будет адрес (этап «Выкладка») -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300..500&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="site.css">
+<script src="early.js"></script>
+</head>
+<!-- type: software · страница «Устройства»: веб-приложение на любом устройстве; экраны телефона и планшета сотрудника -->
+<body>
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">К содержанию</a>
+    <a class="nav__logo" href="index.html"><img class="logo-ic" src="favicon.svg" alt="" width="28" height="28">OPEN Computers</a>
+    <nav class="nav__links" aria-label="Главное меню">
+      <div class="nav__item">
+        <a class="nav__link" href="vozmozhnosti.html">Возможности</a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-4" href="vozmozhnosti.html#sborka">
+              <div class="panel"><picture><source media="(prefers-color-scheme: dark)" srcset="img/card-builder-d.webp"><img src="img/card-builder.webp" class="shot" style="--sx:20px;--sy:20px;--sw:560px" alt="Экран сборки компьютера" width="1400" height="1061" loading="lazy"></picture></div>
+              <span class="t-card">Сборка ПК</span>
+              <span class="t-small muted">Совместимость и себестоимость до продажи</span>
+            </a>
+            <a class="menu-card span-4" href="vozmozhnosti.html#sklad">
+              <div class="panel"><picture><source media="(prefers-color-scheme: dark)" srcset="img/card-warehouse-d.webp"><img src="img/card-warehouse.webp" class="shot" style="--sx:20px;--sy:20px;--sw:560px" alt="Экран склада" width="1400" height="1061" loading="lazy"></picture></div>
+              <span class="t-card">Склад</span>
+              <span class="t-small muted">Приход, брак, перемещения и инвентаризация</span>
+            </a>
+            <a class="menu-card span-4" href="vozmozhnosti.html#finansy">
+              <div class="panel"><picture><source media="(prefers-color-scheme: dark)" srcset="img/card-finance-d.webp"><img src="img/card-finance.webp" class="shot" style="--sx:20px;--sy:20px;--sw:560px" alt="Экран финансов" width="1400" height="1061" loading="lazy"></picture></div>
+              <span class="t-card">Финансы</span>
+              <span class="t-small muted">Чистая прибыль после комиссий и налога</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="ustroystva.html" aria-current="page">Устройства</a></div>
+      <div class="nav__item"><a class="nav__link" href="tseny.html">Цена</a></div>
+      <div class="nav__item"><a class="nav__link" href="pomosh.html">Помощь</a></div>
+    </nav>
+    <div class="nav__actions">
+      <!-- приложение живёт на отдельном адресе: с app/ туда переводит .htaccess (этап «Выкладка») -->
+      <a class="nav__link" href="openychet/">Войти</a>
+      <a class="btn btn--primary" href="openychet/">Попробовать 7 дней</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Меню">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero hero--devices" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid ud">
+      <div class="span-5 ud__copy">
+        <h1 id="hero-h">Учёт магазина на любом устройстве</h1>
+        <p class="hero__lead">OPEN Computers — веб-приложение. Оно открывается в браузере и ставится на экран как обычная программа, без App Store и Google Play. Данные одни и те же на компьютере, телефоне и планшете.</p>
+        <ul class="os" aria-label="Где работает"><li>Windows</li><li>macOS</li><li>Android</li><li>iPhone</li><li>iPad</li></ul>
+        <div class="btn-row"><a class="btn btn--primary" href="openychet/">Попробовать 7 дней</a><a class="btn btn--secondary" href="pomosh.html#ustanovka">Как установить</a></div>
+      </div>
+      <div class="span-7 start-6 fan">
+        <div class="iphone" role="img" aria-label="Склад на телефоне: процессоры и платы с остатком и ценой">
+  <div class="iphone__keys"></div>
+  <div class="iphone__bezel"><div class="iphone__display">
+    <div class="iphone__island"></div>
+    <div class="iphone__status" aria-hidden="true"><span>9:41</span><span class="st-r"><svg viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/ip-stock-d.webp"><img src="img/ip-stock.webp" class="dev-img" alt="" width="786" height="1704" fetchpriority="high"></picture>
+  </div></div>
+</div>
+        <div class="iphone" role="img" aria-label="Обзор на телефоне: прибыль за декабрь">
+  <div class="iphone__keys"></div>
+  <div class="iphone__bezel"><div class="iphone__display">
+    <div class="iphone__island"></div>
+    <div class="iphone__status" aria-hidden="true"><span>9:41</span><span class="st-r"><svg viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/ip-home-d.webp"><img src="img/ip-home.webp" class="dev-img" alt="" width="786" height="1704" fetchpriority="high"></picture>
+  </div></div>
+</div>
+        <div class="iphone" role="img" aria-label="Продажи на телефоне">
+  <div class="iphone__keys"></div>
+  <div class="iphone__bezel"><div class="iphone__display">
+    <div class="iphone__island"></div>
+    <div class="iphone__status" aria-hidden="true"><span>9:41</span><span class="st-r"><svg viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/ip-sales-d.webp"><img src="img/ip-sales.webp" class="dev-img" alt="" width="786" height="1704" fetchpriority="high"></picture>
+  </div></div>
+</div>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="section" id="telefon" aria-labelledby="tel-h">
+    <div class="wrap">
+      <div class="mp__head">
+        <h2 id="tel-h">Весь учёт в телефоне</h2>
+        <p class="t-lead">Те же разделы, что на компьютере, под палец. Принять поставку, собрать компьютер или отметить продажу можно не подходя к столу.</p>
+      </div>
+      <div class="gal gal--phones">
+        <div class="gal__item"><h3>Обзор</h3><div class="iphone" role="img" aria-label="Обзор: прибыль за месяц и последние продажи">
+  <div class="iphone__keys"></div>
+  <div class="iphone__bezel"><div class="iphone__display">
+    <div class="iphone__island"></div>
+    <div class="iphone__status" aria-hidden="true"><span>9:41</span><span class="st-r"><svg viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/ip-home-d.webp"><img src="img/ip-home.webp" class="dev-img" alt="" width="786" height="1704" loading="lazy"></picture>
+  </div></div>
+</div></div>
+        <div class="gal__item"><h3>Склад</h3><div class="iphone" role="img" aria-label="Склад: остатки и цены по категориям">
+  <div class="iphone__keys"></div>
+  <div class="iphone__bezel"><div class="iphone__display">
+    <div class="iphone__island"></div>
+    <div class="iphone__status" aria-hidden="true"><span>9:41</span><span class="st-r"><svg viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/ip-stock-d.webp"><img src="img/ip-stock.webp" class="dev-img" alt="" width="786" height="1704" loading="lazy"></picture>
+  </div></div>
+</div></div>
+        <div class="gal__item"><h3>Сборка</h3><div class="iphone" role="img" aria-label="Сборка: комплектующие по частям">
+  <div class="iphone__keys"></div>
+  <div class="iphone__bezel"><div class="iphone__display">
+    <div class="iphone__island"></div>
+    <div class="iphone__status" aria-hidden="true"><span>9:41</span><span class="st-r"><svg viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/ip-build-d.webp"><img src="img/ip-build.webp" class="dev-img" alt="" width="786" height="1704" loading="lazy"></picture>
+  </div></div>
+</div></div>
+        <div class="gal__item"><h3>Ещё</h3><div class="iphone" role="img" aria-label="Меню «Ещё»: финансы, клиенты, сотрудники и настройки">
+  <div class="iphone__keys"></div>
+  <div class="iphone__bezel"><div class="iphone__display">
+    <div class="iphone__island"></div>
+    <div class="iphone__status" aria-hidden="true"><span>9:41</span><span class="st-r"><svg viewBox="0 0 18 12" aria-hidden="true" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" y="0" width="3" height="12" rx=".9"/></svg><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <picture><source media="(prefers-color-scheme: dark)" srcset="img/ip-more-d.webp"><img src="img/ip-more.webp" class="dev-img" alt="" width="786" height="1704" loading="lazy"></picture>
+  </div></div>
+</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="scene scene--pad" id="planshet" aria-labelledby="planshet-h" data-scene="pin" data-steps="4" style="--h: 4">
+    <div class="scene__stick">
+      <div class="wrap scene__grid">
+        <div class="scene__copy">
+          <h2 id="planshet-h">Планшет сборщика в столе</h2>
+          <p class="t-lead scene__lead">Отдельное приложение сотрудника на iPad или Android-планшете. Закупочных цен, клиентов и денег в нём нет.</p>
+          <ol class="scene__steps">
+            <li class="scene__step" data-i="0"><span class="scene__n">01</span><h3>Приёмка</h3><div class="scene__more"><p>Сотрудник отмечает, что пришло от поставщика. Цену закупки потом указывает руководитель.</p></div></li>
+            <li class="scene__step" data-i="1"><span class="scene__n">02</span><h3>Сборка</h3><div class="scene__more"><p>Детали заказа видны крупными плитками. Собранный компьютер списывает их со склада.</p></div></li>
+            <li class="scene__step" data-i="2"><span class="scene__n">03</span><h3>Отправка</h3><div class="scene__more"><p>Заказы к упаковке и передаче в доставку, по каждой площадке отдельно.</p></div></li>
+            <li class="scene__step" data-i="3"><span class="scene__n">04</span><h3>Работы</h3><div class="scene__more"><p>Сделанное попадает в начисления. Руководитель подтверждает его для зарплаты.</p></div></li>
+          </ol>
+          <p class="scene__note">Вход по логину и паролю сотрудника. Отдельный ключ подписки не нужен.</p>
+        </div>
+        <div class="scene__dev">
+          <div class="ipad" role="img" aria-label="Приложение сотрудника на планшете: приёмка, сборка, отправка и работы">
+  <div class="ipad__bezel"><span class="ipad__cam"></span><div class="ipad__display">
+    <div class="ipad__status" aria-hidden="true"><span>9:41&nbsp;&nbsp;Пт 6 дек.</span><span class="st-r"><svg viewBox="0 0 16 12" aria-hidden="true" fill="currentColor"><path d="M8 2.3c2.3 0 4.5.9 6.1 2.4l1.3-1.3A10.6 10.6 0 0 0 8 .4C5.2.4 2.6 1.5.6 3.4l1.3 1.3A8.7 8.7 0 0 1 8 2.3Z"/><path d="M8 5.9c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7.1 7.1 0 0 0 8 4c-1.9 0-3.6.7-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4Z"/><path d="M8 9.3c-.6 0-1.1.2-1.5.6L8 11.6l1.5-1.7c-.4-.4-.9-.6-1.5-.6Z"/></svg><span>100%</span><svg class="st-bat" viewBox="0 0 28 13" aria-hidden="true" fill="currentColor"><rect x=".6" y=".6" width="23.6" height="11.8" rx="3.6" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".4"/><rect x="2.4" y="2.4" width="18" height="8.2" rx="2"/><path d="M25.6 4.4v4.2a2.3 2.3 0 0 0 0-4.2Z" opacity=".45"/></svg></span></div>
+    <div class="scr" data-i="0"><picture><source media="(prefers-color-scheme: dark)" srcset="img/ipad-accept-d.webp"><img src="img/ipad-accept.webp" class="dev-img" alt="" width="1640" height="1140" loading="lazy"></picture></div><div class="scr" data-i="1"><picture><source media="(prefers-color-scheme: dark)" srcset="img/ipad-build-d.webp"><img src="img/ipad-build.webp" class="dev-img" alt="" width="1640" height="1140" loading="lazy"></picture></div><div class="scr" data-i="2"><picture><source media="(prefers-color-scheme: dark)" srcset="img/ipad-ship-d.webp"><img src="img/ipad-ship.webp" class="dev-img" alt="" width="1640" height="1140" loading="lazy"></picture></div><div class="scr" data-i="3"><picture><source media="(prefers-color-scheme: dark)" srcset="img/ipad-jobs-d.webp"><img src="img/ipad-jobs.webp" class="dev-img" alt="" width="1640" height="1140" loading="lazy"></picture></div>
+  </div></div>
+</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div><h2 id="close-h">Откройте на своём устройстве</h2><p class="t-lead">7 дней бесплатно, нужна только почта. Планшеты сотрудников входят в подписку.</p></div>
+        <a class="btn btn--primary" href="openychet/">Попробовать 7 дней</a>
+      </div>
+      <p class="close__word" aria-hidden="true">OPEN Computers</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="index.html"><img class="logo-ic" src="favicon.svg" alt="" width="28" height="28" loading="lazy">OPEN Computers</a>
+          <p class="footer__lede">Учёт для продавцов компьютеров.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Возможности</h3><ul><li><a href="vozmozhnosti.html#sklad">Склад</a></li><li><a href="vozmozhnosti.html#sborka">Сборка ПК</a></li><li><a href="vozmozhnosti.html#prodazhi">Продажи</a></li><li><a href="vozmozhnosti.html#finansy">Финансы</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Устройства</h3><ul><li><a href="ustroystva.html">Компьютер и телефон</a></li><li><a href="ustroystva.html#planshet">Планшет сотрудника</a></li><li><a href="pomosh.html#ustanovka">Установка</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Цена</h3><ul><li><a href="tseny.html">Тариф</a></li><li><a href="tseny.html#oplata">Оплата и чек</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Помощь</h3><ul><li><a href="pomosh.html">Как начать</a></li><li><a href="pomosh.html#voprosy">Вопросы</a></li><!-- почту поддержки вписать перед выкладкой --><li><a href="mailto:support@open-computers.example">Поддержка</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 OPEN Computers &nbsp; <a href="privacy.html">Политика конфиденциальности</a> &nbsp; <a href="oferta.html">Оферта</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Быстрое действие">
+  <a class="btn btn--primary" href="openychet/">Попробовать 7 дней</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script src="site.js" defer></script>
+</body>
+</html>

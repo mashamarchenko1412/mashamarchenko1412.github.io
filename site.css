@@ -1,0 +1,598 @@
+/* OPEN Computers — общие стили витрины поверх набора (assets/*.css).
+   Палитра: холодные нейтральные под синий цвет приложения (#4969e9), графит, без бежевого.
+   Шрифты: Unbounded (заголовки, как в самом приложении) + Onest (текст). Без стрелок-украшений. */
+
+:root {
+  --p-bg: #f5f6f8; --p-surface: #eaedf2; --p-ink: #0b0d12; --p-muted: #474c57;
+  --p-accent: #4969e9; --p-accent-ink: #ffffff; --p-action: #0b0d12; --p-action-ink: #ffffff;
+  --p-inv-bg: #0b0d12; --p-inv-surface: #151821; --p-inv-ink: #f3f4f7; --p-inv-muted: #a2a8b5;
+  --p-inv-accent: #9aabff; --p-inv-accent-ink: #0b0d12; --p-inv-action: #ffffff; --p-inv-action-ink: #0b0d12;
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-text: "Onest", system-ui, sans-serif;
+  --font-mono: "Onest", system-ui, sans-serif;
+  --display-weight: 300;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+  --t-h1: clamp(32px, 2.4vw + 20px, 56px);
+  --t-h2: clamp(26px, 1.25vw + 19px, 40px);
+  --ground-bg: #e9ecf1; --ground-surface: #f3f5f8; --ground-ink: #0b0d12; --ground-muted: #474c57; --ground-accent: #4969e9;
+  --stage: #e9ecf1;
+}
+/* Unbounded широкий: заголовки чуть плотнее и без лишних переносов */
+h1, h2, .t-display { font-family: var(--font-display); font-weight: 300; letter-spacing: var(--display-tracking); }
+h2 .muted { color: var(--muted); }
+::selection { background: #4969e9; color: #fff; }
+
+/* без стрелок: ни у ссылок, ни у кнопок */
+.link::after { content: none !important; }
+.link { color: var(--ink); text-decoration: underline; text-decoration-color: color-mix(in oklab, currentColor 35%, transparent); text-underline-offset: 5px; }
+.link:hover { text-decoration-color: currentColor; }
+
+/* плоские холодные подложки под снимками (вместо цветной «сетки») */
+:root:has(meta[name="site-kind"]) .panel:not([data-fx], .panel--device) { background: var(--stage); background-image: none; }
+.panel::before { display: none; }
+
+/* логотип */
+.nav__logo .logo-ic { width: 28px; height: 28px; flex: none; border-radius: 7px; }
+.nav__logo { font-family: var(--font-text); font-weight: 600; letter-spacing: -0.01em; }
+@media (max-width: 639px) { .nav__logo .logo-ic { width: 22px; height: 22px; border-radius: 6px; } }
+
+/* ---------------------------------------------------------------- устройства
+   Размер задаётся шириной: --w (px) или font-size (1em = 1/100 ширины корпуса). */
+.iphone, .ipad, .mbp { font-size: calc(var(--w, 300px) / 100); position: relative; width: 100em; flex: none; }
+.dev-img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; max-width: none; }
+
+/* iPhone (пропорции iPhone 16 Pro, титан «чёрный») */
+.iphone { padding: 1.05em; border-radius: 15.6em;
+  background: linear-gradient(150deg, #6d6e73 0%, #2b2c30 18%, #1a1b1e 50%, #2c2d31 82%, #6a6b70 100%);
+  box-shadow: inset 0 0 0 .18em #0c0c0e, inset 0 0 0 .32em #4a4b50, 0 5em 9em -4em rgb(12 16 32 / .5), 0 2em 4em -2em rgb(12 16 32 / .32); }
+.iphone__bezel { position: relative; padding: 2.35em; border-radius: 14.55em; background: #030304; }
+.iphone__display { position: relative; overflow: hidden; border-radius: 12.3em; aspect-ratio: 393 / 852; background: #000; }
+.iphone__display::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(118deg, rgb(255 255 255 / .10), transparent 32%); }
+.iphone__island { position: absolute; z-index: 3; top: 2.7em; left: 50%; width: 29.6em; height: 8.7em; margin-left: -14.8em; border-radius: 5em; background: #000; }
+/* строка состояния: шрифт 17 pt; дальше em — от него */
+.iphone__status { position: absolute; z-index: 2; top: 0; left: 0; right: 0; font: 600 4.05em/1 -apple-system, "SF Pro Text", var(--font-text); letter-spacing: -0.01em;
+  height: 3.05em; padding-top: .2em; display: grid; grid-template-columns: 1fr 32.5% 1fr; align-items: center; justify-items: center; color: #fff; }
+.iphone__status > :first-child { grid-column: 1; }
+.iphone__status > .st-r { grid-column: 3; display: flex; gap: .32em; align-items: center; }
+.iphone__status svg { height: .72em; width: auto; display: block; }
+.iphone__status svg.st-bat { height: .78em; }
+.iphone--light .iphone__status { color: #000; }
+.iphone::before, .iphone::after, .iphone__keys::before, .iphone__keys::after { content: ""; position: absolute; width: .75em; border-radius: .4em;
+  background: linear-gradient(90deg, #2b2c30, #6a6b70 50%, #2b2c30); }
+.iphone::before { left: -.55em; top: 19.5%; height: 6.2%; }          /* кнопка действия */
+.iphone__keys::before { left: -.55em; top: 29%; height: 11.2%; }     /* громкость + */
+.iphone__keys::after { left: -.55em; top: 42.5%; height: 11.2%; }    /* громкость − */
+.iphone::after { right: -.55em; top: 31%; height: 17%; }             /* боковая кнопка */
+.iphone__keys { position: absolute; inset: 0; pointer-events: none; }
+
+/* iPad Air 11" в горизонтальном положении, алюминий «серый космос» */
+.ipad { padding: .45em; border-radius: 4.9em;
+  background: linear-gradient(160deg, #8b8d92, #4b4d52 30%, #3a3c40 70%, #7d7f84);
+  box-shadow: inset 0 0 0 .12em #2a2b2f, 0 5em 9em -4em rgb(12 16 32 / .45), 0 2em 4em -2em rgb(12 16 32 / .28); }
+.ipad__bezel { position: relative; padding: 3.4em; border-radius: 4.45em; background: #050506; }
+.ipad__display { position: relative; overflow: hidden; border-radius: 1.75em; aspect-ratio: 1180 / 820; background: #000; }
+.ipad__display::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, rgb(255 255 255 / .07), transparent 30%); }
+.ipad__cam { position: absolute; top: 1.3em; left: 50%; width: .95em; height: .95em; margin-left: -.47em; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3a4152, #0d1018 60%); box-shadow: 0 0 0 .14em #111216; }
+.ipad__status { position: absolute; z-index: 2; top: 0; left: 0; right: 0; font: 600 .98em/1 -apple-system, "SF Pro Text", var(--font-text);
+  height: 2.1em; padding: .15em 1.7em 0; display: flex; align-items: center; justify-content: space-between; color: #fff; }
+.ipad__status svg { height: .78em; width: auto; display: block; }
+.ipad__status .st-r { display: flex; gap: .4em; align-items: center; }
+.ipad--light .ipad__status { color: #000; }
+
+/* MacBook Air (экран 16:10, вырез под камеру) */
+.mbp { }
+.mbp__lid { position: relative; padding: 1.8em 1.8em 2.4em; border-radius: 3.1em 3.1em .5em .5em; background: #0b0b0d;
+  box-shadow: 0 0 0 .2em #a9abb0, 0 0 0 .34em #6c6e73; }
+.mbp__display { position: relative; overflow: hidden; border-radius: .35em; aspect-ratio: 16 / 10; background: #fff; }
+.mbp__notch { position: absolute; z-index: 2; top: 0; left: 50%; width: 10.5em; height: 2.1em; margin-left: -5.25em; border-radius: 0 0 .9em .9em; background: #0b0b0d; }
+.mbp__base { position: relative; width: 117em; height: 2.5em; margin: 0 0 0 -8.5em; border-radius: 0 0 2.6em 2.6em / 0 0 2.2em 2.2em;
+  background: linear-gradient(#d7d9dd, #c3c5ca 40%, #9ea0a5 85%, #7b7d82); box-shadow: 0 3em 5em -2.5em rgb(12 16 32 / .45); }
+.mbp__base::before { content: ""; position: absolute; top: 0; left: 50%; width: 17em; height: .95em; margin-left: -8.5em; border-radius: 0 0 1.1em 1.1em;
+  background: linear-gradient(#a3a5aa, #babcc1); }
+.mbp__base::after { content: ""; position: absolute; top: -.25em; left: 8.5em; right: 8.5em; height: .3em; background: #3a3b3f; border-radius: .2em; }
+
+/* композиция трёх устройств (главная) */
+.devices { position: relative; container-type: inline-size; margin-inline: auto; }
+.devices > * { position: absolute; }
+.devices > .mbp { font-size: .58cqw; left: 21%; top: 0; }
+.devices > .ipad { font-size: .33cqw; left: 3%; bottom: 0; z-index: 2; }
+.devices > .iphone { font-size: .125cqw; right: 6%; bottom: 0; z-index: 3; }
+
+/* ---------------------------------------------------------------- главная: герой */
+.hero--centred .hero__window.hero__devices { background: none; -webkit-mask-image: none; mask-image: none; overflow: visible; border-radius: 0;
+  container-type: size; display: flex; align-items: flex-end; justify-content: center; }
+.hero__devices .devices { width: min(100cqw, 248cqh); aspect-ratio: 248 / 100; }
+@media (max-width: 639px) {
+  .hero__devices .devices { width: min(100cqw, 128cqh); aspect-ratio: 100 / 78; }
+  .hero__devices .devices > .ipad { display: none; }
+  .hero__devices .devices > .mbp { left: 7%; top: 4%; font-size: .78cqw; }
+  .hero__devices .devices > .iphone { right: 0; font-size: .27cqw; }
+}
+
+/* снимок экрана в карточке: настоящий интерфейс, обрезан правым и нижним краем */
+.shot { position: absolute; max-width: none; height: auto; left: var(--sx, 28px); top: var(--sy, 28px); width: var(--sw, 760px);
+  border-radius: 10px; background: #fff; box-shadow: 0 0 0 1px rgb(11 13 18 / .06), 0 22px 48px -26px rgb(11 13 18 / .4); }
+
+/* окно приложения во всю ширину */
+.app-shot { position: relative; border-radius: 14px; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgb(11 13 18 / .08), 0 30px 60px -36px rgb(11 13 18 / .4); }
+.app-shot img { display: block; width: 100%; height: auto; }
+
+/* карточки-ссылки разделов */
+.tile-link { color: inherit; text-decoration: none; }
+.tile-link h3 { transition: color .2s var(--ease, ease); }
+.tile-link:hover h3 { color: var(--p-accent); }
+
+/* калькулятор прибыли */
+.calc { display: grid; gap: var(--s-5); }
+.calc__fields { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4) var(--s-5); }
+.calc__field { display: grid; gap: 6px; }
+.calc__field label { font-size: 14px; color: var(--muted); }
+.calc__field input, .calc__field select { height: 48px; padding: 0 14px; border: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); border-radius: 10px;
+  background: #fff; color: var(--ink); font: 500 17px/1 var(--font-text); font-variant-numeric: tabular-nums; width: 100%; }
+.calc__field input:focus, .calc__field select:focus { outline: 2px solid var(--p-accent); outline-offset: 1px; border-color: transparent; }
+.calc__row--sum { color: var(--p-inv-ink) !important; }
+.calc__out { padding: var(--s-7) var(--s-6) var(--s-6); border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); display: grid; gap: var(--s-4); align-content: start; }
+.calc__big { font: 300 calc(var(--t-h2) * .9)/1 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.calc__big.is-neg { color: #ff8a8a; }
+.calc__rows { display: grid; }
+.calc__row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid rgb(255 255 255 / .1); color: var(--p-inv-muted); font-variant-numeric: tabular-nums; }
+.calc__row b { color: var(--p-inv-ink); font-weight: 500; }
+.calc__label { color: var(--p-inv-muted); font-size: 15px; }
+.calc__note { font-size: 14px; color: var(--muted); }
+@media (max-width: 639px) { .calc__fields { grid-template-columns: 1fr; } }
+
+/* маркетплейсы */
+.mp-list { display: grid; margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+.mp-list li { display: grid; grid-template-columns: 32px 1fr auto; gap: var(--s-4); align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
+.mp-list li:last-child { border-bottom: 1px solid var(--line); }
+.mp-list img { width: 32px; height: 32px; border-radius: 8px; }
+.mp-list span:last-child { color: var(--muted); font-size: var(--t-small); }
+
+/* цена */
+.price-big { font: 300 clamp(48px, 4vw + 12px, 88px)/1 var(--font-display); letter-spacing: -0.045em; }
+.price-big small { font: 400 var(--t-lead)/1 var(--font-text); letter-spacing: 0; color: var(--muted); margin-left: 8px; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+.facts li { padding-top: var(--s-4); border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.facts b { font: 300 28px/1.1 var(--font-display); letter-spacing: -0.03em; }
+.facts span { color: var(--muted); }
+@media (max-width: 639px) { .facts { grid-template-columns: 1fr; } }
+
+/* строка состояния: значки iOS */
+.st-ic { fill: currentColor; }
+
+/* ---------------------------------------------------------------- размеры заголовков
+   Unbounded шире Onest: заголовки героев на пятую часть меньше набора. */
+:root { --ly-scale: .8; }
+.hero--centred h1 { max-width: 17ch; }
+.hero--centred .hero__c { max-width: 920px; }
+.hero--centred .hero__lead { max-width: 60ch; }
+
+/* MacBook вписывается в контейнер: основание шире крышки на 17em */
+.fit-mbp { container-type: size; display: flex; align-items: center; justify-content: center; }
+.fit-mbp > .mbp { font-size: min(calc(100cqw / 118), calc(100cqh / 68)); }
+.mp-dev { container-type: inline-size; display: flex; justify-content: center; align-items: center; }
+.mp-dev > .mbp { font-size: calc(100cqw / 118); }
+
+/* ---------------------------------------------------------------- главная: iPhone и iPad вместе */
+.duo { position: relative; container-type: inline-size; aspect-ratio: 100 / 84; }
+.duo > .ipad { position: absolute; left: 0; top: 0; font-size: .8cqw; }
+.duo > .iphone { position: absolute; right: 2cqw; bottom: 0; font-size: .29cqw; z-index: 2; }
+
+/* iPad и iPhone рядом, без наложения, низом на одной линии */
+.pair { container-type: inline-size; display: flex; justify-content: center; align-items: flex-end; gap: 3cqw; }
+.pair > .ipad { font-size: .66cqw; }
+.pair > .iphone { font-size: .245cqw; }
+.pair--fill { container-type: size; min-height: 300px; gap: var(--s-7); }
+.pair--fill { --ph: min(100cqh, 100cqw * .46); }
+.pair--fill > .ipad { font-size: calc(var(--ph) / 71.84); }
+.pair--fill > .iphone { font-size: calc(var(--ph) / 208.85); }
+.mp__more { grid-column: 8 / span 5; margin-top: calc(-1 * var(--s-2)); }
+@media (max-width: 1023px) { .mp__more { grid-column: 1 / -1; } }
+@media (max-width: 639px) { .pair--fill { min-height: 0; height: 300px; flex: none !important; gap: var(--s-4); margin-top: var(--s-2); } }
+
+/* тёмный раздел: серый текст светлее, чтобы читался */
+.ground-inverse .t-lead, .ground-inverse .mp__head .t-lead { color: #c9ccd4; }
+.ground-inverse .mp-list span:last-child { color: #aeb3be; }
+
+/* ---------------------------------------------------------------- «Возможности»: вкладки */
+.vz { display: flex; flex-direction: column; gap: var(--s-5); }
+.vz__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: end; }
+.vz__head h1 { grid-column: 1 / span 7; font-size: var(--ly-h1-col); max-width: 17ch; }
+.vz__head .hero__lead { grid-column: 8 / span 5; color: var(--muted); }
+.vz__tabs { margin-top: var(--s-2); }
+.vz__panels { flex: 1 1 0; min-height: 0; position: relative; }
+.vz__p { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); height: 100%; }
+.vz__copy { grid-column: 1 / span 4; display: grid; gap: var(--s-4); align-content: center; }
+.vz__t { font-size: clamp(24px, 1vw + 16px, 32px); line-height: 1.1; }
+.vz__copy p { color: var(--muted); }
+.vz__dev { grid-column: 5 / span 8; height: 100%; container-type: size; display: flex; align-items: center; justify-content: flex-end; }
+.vz__dev > .mbp { font-size: min(calc(100cqw / 118), calc(100cqh / 68)); margin-right: 8.5em; }
+
+/* ---------------------------------------------------------------- «iPhone и iPad» */
+.ud { height: 100%; align-items: center; }
+.ud__copy > * + * { margin-top: var(--s-5); }
+.fan { position: relative; height: 100%; container-type: size; --u: min(calc(100cqh / 214), calc(100cqw / 250)); }
+.fan > .iphone { position: absolute; top: 50%; font-size: var(--u); }
+.fan > .iphone:nth-child(1) { left: 0; font-size: calc(var(--u) * .84); transform: translateY(-46%); }
+.fan > .iphone:nth-child(2) { left: 50%; transform: translate(-50%, -50%); z-index: 2; }
+.fan > .iphone:nth-child(3) { right: 0; font-size: calc(var(--u) * .84); transform: translateY(-46%); }
+.ipad-stage { container-type: inline-size; align-self: center; }
+.ipad-stage > .ipad { font-size: 1cqw; }
+#sborka-ipad > .wrap { display: flex; flex-direction: column; }
+.sb-stage { flex: 1 1 0; min-height: 360px; container-type: size; display: flex; justify-content: center; align-items: center; margin-top: var(--s-6); }
+.sb-stage > .ipad { font-size: min(calc(100cqw / 100), calc(100cqh / 72)); }
+
+/* ---------------------------------------------------------------- «Цена» */
+.pr { height: 100%; align-items: center; }
+.pr__copy > * + * { margin-top: var(--s-5); }
+.pr__copy h1 { font-size: var(--ly-h1-col); max-width: 16ch; }
+.pr__copy .hero__lead { max-width: 48ch; color: var(--muted); }
+.pr__plans { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: var(--s-7) !important; }
+.pr__dev { height: 100%; container-type: size; position: relative; }
+.pr__dev > .iphone { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: min(calc(100cqh / 214), calc(100cqw / 104)); }
+.incl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: var(--s-6) !important; }
+.incl h3 { font-size: 17px; font-weight: 600; margin-bottom: var(--s-3); }
+
+/* ---------------------------------------------------------------- «Помощь» */
+.st { display: flex; flex-direction: column; gap: var(--s-6); }
+.st__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: end; }
+.st__head h1 { grid-column: 1 / span 7; font-size: var(--ly-h1-col); max-width: 17ch; }
+.st__head .hero__lead { grid-column: 8 / span 5; color: var(--muted); }
+.st__list { flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); margin: 0; padding: 0; list-style: none; }
+.st__step { display: grid; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: var(--s-3); min-height: 0; }
+.st__pic { --p-h: 100%; min-height: 220px; position: relative; overflow: hidden; border-radius: var(--r-lg); }
+.st__pic > .iphone { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); font-size: 1.7px; }
+.st__pic > .shot { --sw: 760px; }
+.st__n { font: 300 15px/1 var(--font-display); color: var(--muted); margin-top: var(--s-3); }
+.st__t { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; }
+.st__step p { color: var(--muted); max-width: 40ch; }
+.inst { margin: 0; padding: 0; list-style: none; counter-reset: i; display: grid; }
+.inst li { counter-increment: i; display: grid; grid-template-columns: 36px 1fr; padding: 12px 0; border-top: 1px solid var(--line); }
+.inst li:last-child { border-bottom: 1px solid var(--line); }
+.inst li::before { content: counter(i); font: 300 15px/1.6 var(--font-display); color: var(--muted); }
+/* правило про таблицу: под шагами, на одних линиях с ними */
+.st__rule { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; padding-top: var(--s-4); border-top: 2px solid var(--ink); }
+.st__rule h2 { grid-column: 1 / span 4; margin: 0; font: 600 20px/1.3 var(--font-text); letter-spacing: -0.01em; text-wrap: balance; }
+.st__rule p { grid-column: 5 / -1; margin: 0; max-width: 72ch; text-wrap: pretty; }
+@media (max-width: 1023px) { .st__rule { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-2); } .st__rule h2, .st__rule p { grid-column: 1; } }
+.duo--inst { aspect-ratio: 100 / 66; }
+.faq-side { align-content: start; }
+
+/* ---------------------------------------------------------------- данные (Возможности) */
+.data-panel { --p-h: 100%; min-height: 420px; border-radius: var(--r-lg); align-self: stretch; }
+.data-panel > .shot { --sw: 860px; --sx: 36px; --sy: 36px; }
+
+/* ---------------------------------------------------------------- телефоны и планшеты */
+@media (max-width: 1023px) {
+  .vz__head h1, .st__head h1 { grid-column: 1 / -1; }
+  .vz__head .hero__lead, .st__head .hero__lead { grid-column: 1 / -1; }
+  .vz__panels { flex: none; }
+  .vz__p { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); height: auto; }
+  .vz__copy, .vz__dev { grid-column: 1 / -1; }
+  .vz__dev { height: auto; container-type: inline-size; justify-content: center; }
+  .vz__dev > .mbp { font-size: calc(100cqw / 118); margin-right: 0; }
+  .st__list { grid-template-columns: minmax(0, 1fr); flex: none; }
+  .st__pic { min-height: 260px; }
+  .pr__plans { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 639px) {
+  .fan { height: 520px; margin-top: var(--s-7); }
+  .ud { height: auto; }
+  .pr { height: auto; }
+  .pr__dev { height: 520px; margin-top: var(--s-6); }
+  .duo { margin-top: var(--s-7); }
+  .incl { grid-template-columns: minmax(0, 1fr); }
+  .data-panel { --p-h: 380px; min-height: 380px; height: 380px; flex: none; }
+  .data-panel > .shot { --sw: 560px; --sx: 16px; --sy: 16px; }
+}
+
+/* финальная надпись: название по ширине контейнера */
+.close--word .close__word { font-size: clamp(30px, 8.2vw, 124px); line-height: 1.1; white-space: nowrap; font-weight: 300; }
+
+/* подложки под снимками ровные, без цветного «свечения» набора */
+.panel:not([data-fx], .panel--device) { background-color: var(--stage) !important; background-image: none !important; }
+
+/* маркетплейсы: заголовок сверху, ниже список площадок и MacBook */
+.mp__head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-4); align-items: end; margin-bottom: var(--s-7); }
+.mp__head h2 { grid-column: 1 / span 6; }
+.mp__head .t-lead { grid-column: 8 / span 5; color: var(--muted); }
+.mp__body .mp-list { margin-top: 0; }
+.mp__body .mp-dev > .mbp { font-size: calc(100cqw / 112); }
+@media (max-width: 1023px) { .mp__head h2, .mp__head .t-lead { grid-column: 1 / -1; } }
+
+/* калькулятор на телефоне: поля в две колонки, без строк цены и деталей */
+@media (max-width: 639px) {
+  .calc__fields { grid-template-columns: 1fr 1fr !important; gap: var(--s-3); }
+  .calc__field label { font-size: 13px; }
+  .calc__out { padding: var(--s-5); gap: var(--s-3); }
+  .calc__row:nth-child(-n+2) { display: none; }
+  #pribyl .calc__note { display: none; }
+  :root { --ly-scale: .7; }
+}
+
+/* «Цена»: три факта под кнопками */
+.pr__facts { margin-top: var(--s-7) !important; }
+.pr__copy .btn-row { margin-top: var(--s-6); }
+#tarify .incl { align-self: start; padding-top: var(--s-5); }
+#tarify .incl h3 { margin-bottom: var(--s-4); }
+
+/* вопросы в две колонки */
+.faq--2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); align-content: center; }
+.faq__item--wide { grid-column: 1 / -1; }
+.faq__item--wide b { font-weight: 600; color: var(--ink); }
+.faq-grid { align-items: start !important; }
+@media (max-width: 639px) { .faq--2 { grid-template-columns: minmax(0, 1fr); } .faq-side .t-lead { display: none; } }
+#tarify .incl { display: block; }
+
+/* планшет: тарифы рядом, «Что входит» строкой ниже; шаги «Помощи» строками */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #tarify .card--plan { grid-column: auto / span 6; }
+  #tarify .incl { grid-column: 1 / -1; }
+  #tarify .incl .checks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  .st__step { grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--s-5); row-gap: var(--s-2); align-items: start; }
+  .st__pic { grid-row: 1 / span 3; min-height: 200px; height: 200px; }
+  .st__pic > .iphone { font-size: 1.3px; top: 20px; }
+  .st__pic > .shot { --sw: 560px; --sx: 14px; --sy: 14px; }
+  .st__n { margin-top: 0; }
+}
+
+/* телефон: первый экран не длиннее экрана */
+@media (max-width: 639px) {
+  .vz__copy .checks { display: none; }
+  .fan { height: 360px; margin-top: var(--s-6); }
+  .pr__facts { display: none; }
+  .pr__dev { height: 340px; margin-top: var(--s-5); }
+  .st__list { gap: var(--s-4); }
+  .st__step { grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--s-4); row-gap: var(--s-1); align-items: start; }
+  .st__pic { grid-row: 1 / span 3; min-height: 140px; height: 140px; }
+  .st__pic > .iphone { font-size: .9px; top: 14px; }
+  .st__pic > .shot { --sw: 420px; --sx: 10px; --sy: 10px; }
+  .st__n { margin-top: 0; }
+  .st__t { font-size: 18px; }
+  .st__step p { font-size: 15px; line-height: 1.45; }
+}
+
+/* разделы «текст + устройство»: колонки от верха; на телефоне блок растёт с содержимым */
+main > section > .wrap > .grid.fill { align-items: start; }
+@media (max-width: 639px) { main > section > .wrap > .fill { flex: 1 0 auto; min-height: auto; } }
+
+/* калькулятор: iPhone с продажами между текстом и расчётом */
+.calc-dev { container-type: inline-size; display: flex; justify-content: center; }
+.calc-dev > .iphone { font-size: calc(100cqw / 108); }
+.calc__fields { grid-template-columns: 1fr 1fr; }
+@media (min-width: 1024px) {
+  main > section > .wrap > .grid.fill.calc-grid { align-items: stretch; }
+  .calc { grid-template-rows: auto 1fr; }
+  .calc__out { align-content: space-between; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .calc-grid > .span-4 { grid-column: 1 / -1; }
+  .calc-dev { grid-column: 1 / span 5; justify-content: flex-start; }
+  .calc.span-5 { grid-column: 6 / -1; }
+}
+@media (max-width: 639px) { .calc-dev { order: 3; margin-top: var(--s-6); } .calc-dev > .iphone { font-size: 2px; } }
+.incl h3 { font-family: var(--font-text); letter-spacing: 0; }
+
+/* шаги «Помощи»: картинки одной высоты при разной длине текста */
+@media (min-width: 1024px) {
+  .st__list { grid-template-rows: minmax(0, 1fr) auto auto auto; }
+  .st__step { grid-row: span 4; grid-template-rows: subgrid; }
+}
+
+/* ================================================================ снимки светлые и тёмные
+   <picture> не создаёт своей коробки: размеры и положение — у самого снимка. */
+picture:has(> .dev-img), picture:has(> .shot) { display: contents; }
+
+/* ================================================================ платформы */
+.os { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.os li { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line-strong, color-mix(in oklab, var(--ink) 22%, transparent)); font-size: 15px; font-weight: 500; }
+
+/* ================================================================ галереи экранов */
+.gal { display: grid; gap: var(--gutter); align-items: start; }
+.gal--phones { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.gal--pads { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); }
+.gal__item { display: grid; gap: var(--s-4); justify-items: center; container-type: inline-size; }
+.gal__item h3 { font: 600 17px/1.3 var(--font-text); letter-spacing: 0; justify-self: start; }
+.gal__item p { color: var(--muted); font-size: 15px; justify-self: start; margin-top: calc(-1 * var(--s-3)); }
+.gal--phones .gal__item > .iphone { font-size: calc(78cqw / 100); }
+.gal--pads .gal__item > .ipad { font-size: calc(100cqw / 100); }
+.gal--phones .gal__item h3, .gal--phones .gal__item p { justify-self: center; text-align: center; }
+@media (max-width: 1023px) { .gal--phones { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--s-7); } }
+@media (max-width: 639px) { .gal--pads { grid-template-columns: minmax(0, 1fr); } .gal--phones .gal__item > .iphone { font-size: calc(88cqw / 100); } }
+
+/* «Возможности»: телефон рядом с MacBook — тот же раздел на телефоне */
+.vz__dev { position: relative; }
+.vz__dev > .iphone { position: absolute; left: 0; bottom: 2%; z-index: 2; font-size: calc(78cqh / 208.85); }
+@media (max-width: 1023px) { .vz__dev > .iphone { display: none; } }
+
+/* ================================================================ тёмная тема
+   Включается сама, если на устройстве тёмная тема. Цвета меняются местами:
+   светлый фон становится тёмным, тёмный раздел — светлым, кнопки — светлыми. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --p-bg: #0b0d12; --p-surface: #151821; --p-ink: #f3f4f7; --p-muted: #a2a8b5;
+    --p-accent: #9aabff; --p-accent-ink: #0b0d12; --p-action: #f3f4f7; --p-action-ink: #0b0d12;
+    --p-inv-bg: #f5f6f8; --p-inv-surface: #eaedf2; --p-inv-ink: #0b0d12; --p-inv-muted: #474c57;
+    --p-inv-accent: #4969e9; --p-inv-accent-ink: #ffffff; --p-inv-action: #0b0d12; --p-inv-action-ink: #ffffff;
+    --ground-bg: #151821; --ground-surface: #1b1f29; --ground-ink: #f3f4f7; --ground-muted: #a2a8b5; --ground-accent: #9aabff;
+    --stage: #141720;
+  }
+  ::selection { background: #9aabff; color: #0b0d12; }
+  .ground-inverse .t-lead, .ground-inverse .mp__head .t-lead { color: #3a3f4a; }
+  .ground-inverse .mp-list span:last-child { color: #4d535f; }
+  .calc__field input, .calc__field select { background: #151821; }
+  .calc__row { border-top-color: rgb(11 13 18 / .1); }
+  .calc__big.is-neg { color: #c62828; }
+  .shot, .app-shot { background: #0b0d12; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 22px 48px -26px rgb(0 0 0 / .8); }
+  .mbp__display { background: #0b0d12; }
+  /* экраны в корпусах тоже тёмные: строка состояния белая */
+  .iphone--light .iphone__status, .ipad--light .ipad__status { color: #fff; }
+  /* корпуса на тёмном фоне: светлый кант, чтобы края не терялись */
+  .iphone { box-shadow: inset 0 0 0 .18em #0c0c0e, inset 0 0 0 .32em #5a5b60, 0 0 0 .12em rgb(255 255 255 / .06), 0 5em 9em -4em rgb(0 0 0 / .7); }
+  .ipad { box-shadow: inset 0 0 0 .12em #2a2b2f, 0 0 0 .1em rgb(255 255 255 / .06), 0 5em 9em -4em rgb(0 0 0 / .7); }
+  .mbp__lid { box-shadow: 0 0 0 .2em #7d7f84, 0 0 0 .34em #4a4c51; }
+  .logo-ic { box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
+}
+
+/* ================================================================ анимации
+   Первый экран: устройства въезжают при загрузке. Ниже: блоки выезжают при прокрутке (site.js). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ocUp { from { opacity: 0; translate: 0 90px; scale: .96; } }
+  @keyframes ocFromLeft { from { opacity: 0; translate: -90px 40px; } }
+  @keyframes ocFromRight { from { opacity: 0; translate: 90px 40px; } }
+  @keyframes ocFanL { from { opacity: 0; translate: 48% 2%; rotate: 0deg; } }
+  @keyframes ocFanR { from { opacity: 0; translate: -48% 2%; rotate: 0deg; } }
+  @keyframes ocIn { from { opacity: 0; translate: 0 24px; } }
+
+  :root { --oc-ease: cubic-bezier(.16, 1, .3, 1); }
+  .hero .devices > .mbp { animation: ocUp 1.2s var(--oc-ease) .2s both; }
+  .hero .devices > .ipad { animation: ocFromLeft 1.2s var(--oc-ease) .5s both; }
+  .hero .devices > .iphone { animation: ocFromRight 1.2s var(--oc-ease) .65s both; }
+  .fan > .iphone:nth-child(2) { animation: ocUp 1.1s var(--oc-ease) .2s both; }
+  .fan > .iphone:nth-child(1) { animation: ocFanL 1.3s var(--oc-ease) .55s both; }
+  .fan > .iphone:nth-child(3) { animation: ocFanR 1.3s var(--oc-ease) .55s both; }
+  .pr__dev > .iphone { animation: ocUp 1.2s var(--oc-ease) .3s both; }
+  .st__step { animation: ocIn .9s var(--oc-ease) both; }
+  .st__step:nth-child(1) { animation-delay: .35s; } .st__step:nth-child(2) { animation-delay: .5s; } .st__step:nth-child(3) { animation-delay: .65s; }
+
+  /* «Возможности»: при смене вкладки текст и устройства выезжают заново */
+  .vz__p:not([hidden]) .vz__copy > * { animation: ocIn .7s var(--oc-ease) both; }
+  .vz__p:not([hidden]) .vz__copy > :nth-child(2) { animation-delay: .06s; }
+  .vz__p:not([hidden]) .vz__copy > :nth-child(3) { animation-delay: .12s; }
+  .vz__p:not([hidden]) .vz__dev > .mbp { animation: ocUp 1s var(--oc-ease) .05s both; }
+  .vz__p:not([hidden]) .vz__dev > .iphone { animation: ocFromLeft 1s var(--oc-ease) .3s both; }
+
+  /* при прокрутке */
+  html.rv-on .rv { transition: opacity .8s var(--oc-ease) var(--rv-d, 0ms), translate 1s var(--oc-ease) var(--rv-d, 0ms), scale 1s var(--oc-ease) var(--rv-d, 0ms); }
+  html.rv-on .rv:not(.rv-in) { opacity: 0; translate: 0 36px; }
+
+  /* устройства в разделах: едут вслед за прокруткой (--e от 0 до 1 считает site.js) */
+  html.sc-on .sc-dev { translate: 0 calc((1 - var(--e, 1)) * 180px); scale: calc(.86 + var(--e, 1) * .14); opacity: calc(var(--e, 1) * 1.6 - .1); }
+  html.sc-on .pair > .ipad.sc-dev { translate: calc((1 - var(--e, 1)) * -240px) calc((1 - var(--e, 1)) * 90px); rotate: calc((1 - var(--e, 1)) * -6deg); }
+  html.sc-on .pair > .iphone.sc-dev { translate: calc((1 - var(--e, 1)) * 240px) calc((1 - var(--e, 1)) * 90px); rotate: calc((1 - var(--e, 1)) * 7deg); }
+  @media (max-width: 1023px) {
+    html.sc-on .pair > .ipad.sc-dev { translate: calc((1 - var(--e, 1)) * -18vw) calc((1 - var(--e, 1)) * 60px); }
+    html.sc-on .pair > .iphone.sc-dev { translate: calc((1 - var(--e, 1)) * 18vw) calc((1 - var(--e, 1)) * 60px); }
+  }
+  /* ноутбук открывается крышкой */
+  html.sc-on .mbp.sc-dev { translate: 0 calc((1 - var(--e, 1)) * 120px); scale: 1; }
+  html.sc-on .mbp.sc-dev .mbp__lid { transform-origin: 50% 100%; transform: perspective(2400px) rotateX(calc((1 - var(--e, 1)) * -78deg)); }
+  html.sc-on .mbp.sc-dev .mbp__display img { filter: brightness(calc(.35 + var(--e, 1) * .65)); }
+  /* снимки в карточках выезжают из угла */
+  html.sc-on .sc-card .shot { translate: calc((1 - var(--e, 1)) * 90px) calc((1 - var(--e, 1)) * 70px); }
+
+  /* первый экран: при прокрутке устройства расходятся, подсказки уплывают с разной скоростью */
+  .hero--hook .devices > .mbp { transform: translateY(calc(var(--p, 0) * -4cqw)) scale(calc(1 + var(--p, 0) * .1)); }
+  .hero--hook .devices > .ipad { transform: translate(calc(var(--p, 0) * -12cqw), calc(var(--p, 0) * 5cqw)) rotate(calc(var(--p, 0) * -7deg)); }
+  .hero--hook .devices > .iphone { transform: translate(calc(var(--p, 0) * 12cqw), calc(var(--p, 0) * -3cqw)) rotate(calc(var(--p, 0) * 8deg)); }
+  .chip { animation: ocIn .9s var(--oc-ease) both; }
+  .chip--profit { animation-delay: 1.1s; transform: translateY(calc(var(--p, 0) * -14cqw)); }
+  .chip--order { animation-delay: 1.3s; transform: translateY(calc(var(--p, 0) * -22cqw)); }
+  .chip--build { animation-delay: 1.5s; transform: translateY(calc(var(--p, 0) * -9cqw)); }
+
+  /* сцена: устройство выезжает снизу, пока сцена въезжает в экран (--rise) */
+  .scene__dev > :is(.iphone, .ipad) { translate: 0 calc((1 - var(--rise, 1)) * 70svh); rotate: calc((1 - var(--rise, 1)) * -9deg); scale: calc(.82 + var(--rise, 1) * .18); }
+  .scene__copy { translate: 0 calc((1 - var(--rise, 1)) * 80px); opacity: calc(var(--rise, 1) * 1.4 - .2); }
+  .scr { transition: opacity .45s ease, translate .7s var(--oc-ease), scale .7s var(--oc-ease); }
+  .scr:not(.is-on) { translate: 0 10%; }
+  .scr.is-past { translate: 0 -6%; scale: .96; }
+}
+
+/* ================================================================ первый экран: коротко о главном */
+.hook { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; margin: var(--s-6) 0 0; padding: 0; list-style: none; text-align: left; }
+.hook li { display: grid; gap: 3px; align-content: start; padding: 2px var(--s-5); border-left: 1px solid var(--line); }
+.hook li:first-child { border-left: 0; }
+.hook b { display: flex; align-items: center; gap: 4px; min-height: 22px; font-size: 15px; font-weight: 600; }
+.hook span { color: var(--muted); font-size: 13px; }
+.hook__mp img { width: 22px; height: 22px; border-radius: 6px; }
+.hero--hook .hero__c { max-width: 1120px; }
+.hero--hook h1 { max-width: none; }
+.hero--hook .hero__lead { max-width: 78ch; }
+.hero--hook .btn-row { margin-top: var(--s-5); }
+@media (min-width: 1024px) { .hero--hook .hook { margin-top: var(--s-5); } }
+@media (max-width: 1023px) { .hook { grid-template-columns: repeat(2, auto); row-gap: var(--s-4); } .hook li:nth-child(3) { border-left: 0; } }
+@media (max-width: 639px) { .hook { grid-template-columns: 1fr 1fr; justify-content: stretch; margin-top: var(--s-5); } .hook li { padding: 0 var(--s-3); } .hook li:nth-child(odd) { padding-left: 0; border-left: 0; } }
+
+/* подсказки у устройств */
+.chip { --chip: #ffffff; position: absolute; z-index: 4; display: flex; align-items: center; gap: 10px; padding: .75cqw 1cqw; border-radius: 12px;
+  background: var(--chip); color: var(--ink); white-space: nowrap; font-size: clamp(11px, 1cqw, 15px); line-height: 1.3;
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -18px rgb(11 13 18 / .35); }
+.chip img { width: 2.1cqw; height: 2.1cqw; min-width: 22px; min-height: 22px; border-radius: 7px; }
+.chip small { display: block; color: var(--muted); font-size: .86em; }
+.chip--profit, .chip--build { flex-direction: column; align-items: flex-start; gap: 2px; }
+.chip--profit span { color: var(--muted); font-size: .9em; }
+.chip--profit b { font: 300 clamp(18px, 2.1cqw, 30px)/1.05 var(--font-display); letter-spacing: -0.03em; }
+.chip--profit { left: 12%; top: 3%; }
+.chip--order { right: 0; top: 16%; }
+.chip--build { left: 0; top: 24%; }
+@media (prefers-color-scheme: dark) { .chip { --chip: #161922; box-shadow: 0 0 0 1px rgb(255 255 255 / .1), 0 18px 40px -18px rgb(0 0 0 / .7); } }
+@media (max-width: 639px) { .chip { display: none; } }
+
+/* ================================================================ сцены, закреплённые на экране */
+main > section.scene { height: calc(var(--h, 4) * 100svh); padding: 0; }
+@media (max-width: 1279px) { main > section.scene { height: calc(var(--h, 4) * 100svh); min-height: 0; display: block; } }
+.scene__stick { position: sticky; top: 0; height: 100svh; overflow: clip; display: flex; padding-top: var(--bar, 64px); box-sizing: border-box; }
+.scene__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; }
+.scene__copy { grid-column: 1 / span 5; display: grid; gap: var(--s-5); align-content: center; }
+.scene__copy h2 { max-width: 14ch; }
+.scene__dev { grid-column: 7 / span 6; align-self: stretch; container-type: size; position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding-block: var(--s-6); }
+.scene__dev > .iphone { font-size: calc(86cqh / 208.85); }
+.scene--pad .scene__copy { grid-column: 1 / span 4; }
+.scene--pad .scene__dev { grid-column: 6 / span 7; }
+.scene__dev > .ipad { font-size: min(calc(100cqw / 101), calc(88cqh / 71.84)); }
+.scene__steps { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; }
+.scene__step { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); padding: 16px 0; border-top: 1px solid var(--line); color: var(--muted); cursor: pointer; transition: color .4s ease; }
+.scene__step:last-child { border-bottom: 1px solid var(--line); }
+.scene__step::after { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--ink); }
+.scene__step.is-on::after { width: calc(var(--sp, 0) * 100%); }
+.scene__step.is-past::after { width: 100%; opacity: .35; }
+.scene__n { font: 300 14px/1.7 var(--font-display); }
+.scene__step h3 { margin: 0; font: 600 19px/1.35 var(--font-text); letter-spacing: 0; color: inherit; }
+.scene__more { grid-column: 2; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s cubic-bezier(.16, 1, .3, 1); }
+.scene__more > p { min-height: 0; overflow: hidden; margin: 0; color: var(--muted); max-width: 44ch; }
+.scene__step.is-on { color: var(--ink); }
+.scene__step.is-on .scene__more { grid-template-rows: 1fr; }
+.scene__step.is-on .scene__more > p { padding-top: 6px; }
+.scene__note { font-size: 14px; color: var(--muted); }
+/* экраны в корпусе: виден один, остальные ждут */
+.iphone__display .scr, .ipad__display .scr { position: absolute; inset: 0; opacity: 0; }
+.iphone__display .scr.is-on, .ipad__display .scr.is-on { opacity: 1; }
+.scene:not(:has(.scr.is-on)) .scr:first-child { opacity: 1; }
+.iphone__display .scr .dev-img, .ipad__display .scr .dev-img { position: absolute; inset: 0; }
+@media (max-width: 1023px) {
+  .scene__stick { padding-top: calc(var(--bar, 64px) + var(--s-4)); }
+  .scene__grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: stretch; row-gap: var(--s-4); padding-bottom: var(--s-5); }
+  .scene__copy, .scene--pad .scene__copy, .scene__dev, .scene--pad .scene__dev { grid-column: 1; }
+  .scene__copy { gap: var(--s-3); align-content: start; }
+  .scene__copy h2 { max-width: none; }
+  .scene__lead, .scene__note { display: none; }
+  .scene__steps { display: flex; gap: var(--s-2); margin: 0; }
+  .scene__step { flex: 1 1 0; grid-template-columns: minmax(0, 1fr); padding: 10px 0 0; border-bottom: 0 !important; }
+  .scene__n { display: none; }
+  .scene__step h3 { font-size: 14px; }
+  .scene__more { display: none; }
+  .scene__dev { padding-block: var(--s-2); }
+  .scene__dev > .iphone { font-size: calc(96cqh / 208.85); }
+  .scene__dev > .ipad { font-size: min(calc(100cqw / 101), calc(96cqh / 71.84)); }
+}
+
+/* устройства, выезжающие сбоку, не расширяют страницу: на телефоне из-за этого уезжало меню (clip не мешает закреплённым сценам) */
+main { overflow-x: clip; }
+
+/* «Вопросы» растут вместе с текстом; у соседних вопросов ответ сразу под заголовком */
+main > section#voprosy { height: auto; min-height: 100svh; }
+.faq--2 .faq__item { align-content: start; }
+
+/* ================================================================ больше воздуха между текстом и картинками */
+.mp__head { margin-bottom: var(--s-8, 64px); }
+.gal { margin-top: var(--s-4); }
+.gal__item { gap: var(--s-5); }
+.gal--pads { row-gap: var(--s-8, 64px); }
+.vz__copy { padding-right: var(--s-5); }
+.calc-dev { padding-inline: var(--s-4); }
+@media (min-width: 1024px) { .vz__dev > .iphone { left: -2%; } }

@@ -1,0 +1,34 @@
+# Правила безопасности витрины для обычного хостинга (Apache: Timeweb, Beget и похожие).
+# На GitHub Pages и Netlify этот файл не работает.
+# У приложения свой .htaccess: этот файл туда не копировать, и наоборот.
+
+AddDefaultCharset UTF-8
+AddType image/webp .webp
+Options -Indexes
+
+# 1. Приложение живёт на отдельном адресе. Когда адрес появится, уберите # в строке ниже
+#    и впишите его вместо [АДРЕС-ПРИЛОЖЕНИЯ]. Кнопки «Войти», «Попробовать», «Купить» на страницах менять не надо.
+# RedirectMatch 302 "^/app(/.*)?$" "https://[АДРЕС-ПРИЛОЖЕНИЯ]/"
+
+# 2. Служебное не отдавать, даже если оно случайно попало на хостинг.
+#    Это запасная защёлка: главное — выгружать только файлы из «Список для выкладки.txt».
+RedirectMatch 404 "/\.(?!well-known/)"
+RedirectMatch 404 "^/shots(/|$)"
+RedirectMatch 404 "^/(?!\.well-known/|robots\.txt$).*\.(txt|md|mjs|json|log|bak)$"
+RedirectMatch 404 "/_[^/]*\.html$"
+
+<IfModule mod_headers.c>
+  # Страницу нельзя встроить в чужой сайт, браузер не угадывает типы файлов, лишние устройства отключены
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  # Скрипты только с этого сайта, без встроенных в страницу. Снаружи разрешены только шрифты Google
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+  # Страницы, стили и скрипты каждый раз проверяются на свежесть, иначе правки дойдут не сразу
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
